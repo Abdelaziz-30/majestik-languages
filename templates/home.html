@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Majestik Languages | تعلم اللغات{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <p class="tag">منصة تعليم لغات أجنبية</p>
+    <h1>تعلم الإنجليزية، الألمانية والفرنسية بطريقة منظمة واحترافية.</h1>
+    <p>دروس قصيرة، تمارين، اختبارات، متابعة تقدم، ولوحة تحكم سهلة للطلاب.</p>
+    <div class="actions">
+      <a class="btn" href="{% url 'register' %}">أنشئ حسابك</a>
+      <a class="btn ghost" href="#languages">شاهد اللغات</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <h3>German A1</h3>
+    <p>Greetings · Numbers · Family · Daily Life</p>
+    <div class="progress"><span style="width: 65%"></span></div>
+    <small>نظام قابل لإضافة الدروس والاختبارات من لوحة الإدارة.</small>
+  </div>
+</section>
+<section class="features">
+  <article><h3>حسابات آمنة</h3><p>تسجيل دخول، كلمات مرور محمية، وجلسات آمنة.</p></article>
+  <article><h3>اختبارات</h3><p>أسئلة اختيار من متعدد ونتيجة مباشرة بعد الاختبار.</p></article>
+  <article><h3>لوحة Admin</h3><p>إضافة لغات، مستويات، دروس وأسئلة من لوحة الإدارة.</p></article>
+</section>
+<section id="languages" class="section">
+  <h2>اللغات المتاحة</h2>
+  <div class="grid">
+    {% for language in languages %}
+      <a class="course-card" href="{% url 'language_detail' language.code %}">
+        <h3>{{ language.name }}</h3>
+        <p>{{ language.description|default:'ابدأ تعلم هذه اللغة من الصفر.' }}</p>
+      </a>
+    {% empty %}
+      <p>بعد تشغيل المشروع، أضف اللغات من لوحة Admin.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

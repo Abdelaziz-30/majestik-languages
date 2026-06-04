@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}{{ language.name }}{% endblock %}
+{% block content %}
+<section class="section">
+  <h1>{{ language.name }}</h1>
+  <p>{{ language.description }}</p>
+  {% for level in language.levels.all %}
+    <h2>{{ level.title }}</h2>
+    <div class="grid">
+      {% for lesson in level.lessons.all %}
+        {% if lesson.is_published %}
+        <a class="course-card" href="{% url 'lesson_detail' lesson.id %}">
+          <h3>{{ lesson.title }}</h3>
+          <p>{{ lesson.summary }}</p>
+          {% if lesson.is_premium %}<small>Premium</small>{% endif %}
+        </a>
+        {% endif %}
+      {% empty %}<p>لا توجد دروس بعد.</p>{% endfor %}
+    </div>
+  {% empty %}<p>لا توجد مستويات بعد.</p>{% endfor %}
+</section>
+{% endblock %}

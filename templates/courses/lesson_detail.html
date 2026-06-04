@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{{ lesson.title }}{% endblock %}
+{% block content %}
+<article class="lesson">
+  <a href="{% url 'language_detail' lesson.level.language.code %}">← الرجوع إلى {{ lesson.level.language.name }}</a>
+  <h1>{{ lesson.title }}</h1>
+  <p class="tag">{{ lesson.level.language.name }} · {{ lesson.level.title }}</p>
+  <div class="lesson-content">{{ lesson.content|safe }}</div>
+  <div class="actions">
+    <form method="post">{% csrf_token %}<button class="btn" type="submit">أكملت الدرس</button></form>
+    <a class="btn ghost" href="{% url 'take_quiz' lesson.id %}">اختبار الدرس</a>
+  </div>
+</article>
+{% endblock %}

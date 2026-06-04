@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}تسجيل الدخول{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <h1>تسجيل الدخول</h1>
+  <form method="post" class="form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">دخول</button>
+  </form>
+</section>
+{% endblock %}

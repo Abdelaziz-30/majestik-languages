@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}لوحة الطالب{% endblock %}
+{% block content %}
+<section class="section">
+  <h1>مرحبًا {{ user.first_name|default:user.username }}</h1>
+  <p>هذه لوحة الطالب الخاصة بك.</p>
+  <div class="stats">
+    <div><strong>{{ completed }}</strong><span>دروس مكتملة</span></div>
+    <div><strong>{{ lessons_count }}</strong><span>دروس منشورة</span></div>
+  </div>
+  <h2>اختر لغة للتعلم</h2>
+  <div class="grid">
+    {% for language in languages %}
+      <a class="course-card" href="{% url 'language_detail' language.code %}">
+        <h3>{{ language.name }}</h3>
+        <p>{{ language.description }}</p>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

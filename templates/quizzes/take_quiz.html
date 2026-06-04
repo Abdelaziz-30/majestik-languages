@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}اختبار {{ lesson.title }}{% endblock %}
+{% block content %}
+<section class="section">
+  <h1>اختبار: {{ lesson.title }}</h1>
+  {% if questions %}
+  <form method="post" class="form quiz">
+    {% csrf_token %}
+    {% for q in questions %}
+      <fieldset>
+        <legend>{{ forloop.counter }}. {{ q.text }}</legend>
+        <label><input type="radio" name="q_{{ q.id }}" value="A" required> {{ q.choice_a }}</label>
+        <label><input type="radio" name="q_{{ q.id }}" value="B"> {{ q.choice_b }}</label>
+        {% if q.choice_c %}<label><input type="radio" name="q_{{ q.id }}" value="C"> {{ q.choice_c }}</label>{% endif %}
+        {% if q.choice_d %}<label><input type="radio" name="q_{{ q.id }}" value="D"> {{ q.choice_d }}</label>{% endif %}
+      </fieldset>
+    {% endfor %}
+    <button class="btn" type="submit">إرسال الإجابات</button>
+  </form>
+  {% else %}<p>لا توجد أسئلة لهذا الدرس بعد.</p>{% endif %}
+</section>
+{% endblock %}
